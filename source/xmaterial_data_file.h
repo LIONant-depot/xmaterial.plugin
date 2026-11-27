@@ -19,7 +19,8 @@ namespace xmaterial
         // v7: the G-buffer variant (XLION_GBUFFER_OUTPUT: xLIONRender's thin G-buffer - the screen tail, documentation/lighting_p3_design.md)
         //     and its bindless twin; empty for a material that does not light with mb_standard_pbr.frag
         // v8: the tile variant (XLION_TILE_PIXEL: xLIONRender's material tile pass)
-        inline static constexpr auto xserializer_version_v = 8;
+        // v9: the render settings grew (m_bTintedGlass): 16 bytes
+        inline static constexpr auto xserializer_version_v = 9;
 
         // One parameter of the manifest (xmaterial_params.h manifest_entry + its name): the block's ones and the textures; a STATIC one has no storage, none here
         struct param_info

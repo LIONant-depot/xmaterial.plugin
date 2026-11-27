@@ -25,6 +25,7 @@ namespace xmaterial
         bool            m_bDepthTest    = true;
         bool            m_bCastShadows  = true;
         bool            m_bWireframe    = false;                        // debug
+        bool            m_bTintedGlass  = false;                        // TRANSLUCENT: what is behind is tinted by the albedo's hue (a tinted lens); off: it shows through as it is (clear glass, hair, labels: their alpha is coverage)
         std::int8_t     m_SortPriority  = 0;                            // TRANSLUCENT, ADDITIVE: drawn back to front within one priority, lower first
         float           m_AlphaCutoff   = 0.5f;                         // MASKED: the default of its Alpha Cutoff parameter (instances may change it)
 
@@ -59,6 +60,7 @@ namespace xmaterial
         , obj_member<"Depth Test",       &render_settings::m_bDepthTest>
         , obj_member<"Cast Shadows",     &render_settings::m_bCastShadows>
         , obj_member<"Sort Priority",    &render_settings::m_SortPriority, member_help<"Translucent and Additive: lower priorities are drawn first, back to front within one">, member_dynamic_flags<+[](const render_settings& O) { xproperty::flags::type F{}; F.m_bShowReadOnly = !O.isBlended(); return F; }>>
+        , obj_member<"Tinted Glass",     &render_settings::m_bTintedGlass, member_help<"Translucent: what is behind is tinted by the albedo's hue (a tinted lens). Off: it shows through as it is (clear glass, hair, labels)">, member_dynamic_flags<+[](const render_settings& O) { xproperty::flags::type F{}; F.m_bShowReadOnly = O.m_BlendMode != blend_mode::TRANSLUCENT; return F; }>>
         , obj_member<"Wireframe",        &render_settings::m_bWireframe,   member_help<"Debug: draws the triangles' edges">>
         )
     };
@@ -71,7 +73,7 @@ namespace xmaterial
     inline static constexpr std::uint64_t double_sided_param_id_v = 0xD0B1E51DED000001ull;
     constexpr bool isRenderSettingParam(std::uint64_t ID) noexcept { return ID == alpha_cutoff_param_id_v || ID == double_sided_param_id_v; }
 
-    static_assert(std::is_trivially_copyable_v<render_settings> && sizeof(render_settings) == 12);
+    static_assert(std::is_trivially_copyable_v<render_settings> && sizeof(render_settings) == 16);
 }
 
 #endif

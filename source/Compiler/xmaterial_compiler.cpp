@@ -810,6 +810,8 @@ namespace xmaterial_env
                 if (bGBuffer)  options.AddMacroDefinition("XLION_GBUFFER_OUTPUT");     // (xLIONRender's thin G-buffer: mb_standard_pbr.frag PBRLighting)
                 if (bTile) options.AddMacroDefinition("XLION_TILE_PIXEL");     // (xLIONRender's material tile pass; the prepass already cut)
                 if (!bTile && Graph.m_Render.m_BlendMode == xmaterial::render_settings::blend_mode::MASKED) options.AddMacroDefinition("XMAT_MASKED");
+                if (!bLDR && !bGBuffer && !bTile && Graph.m_Render.m_BlendMode == xmaterial::render_settings::blend_mode::TRANSLUCENT) options.AddMacroDefinition("XMAT_TRANSLUCENT");     // (thin glass, dual source: xLIONRender's material_state::blend::ALPHA blend, Output_PBR.glsl)
+                if (!bLDR && !bGBuffer && !bTile && Graph.m_Render.m_BlendMode == xmaterial::render_settings::blend_mode::TRANSLUCENT && Graph.m_Render.m_bTintedGlass) options.AddMacroDefinition("XMAT_TINTED");
                 if (Graph.m_Render.m_BackNormal == xmaterial::render_settings::back_normal::NONE) options.AddMacroDefinition("XMAT_BACK_FACE_AS_FRONT");     // else back faces flip their normal: always compiled in, so an instance can make it double sided
                 auto result = compiler.CompileGlslToSpv( shaderString
                                                        , shaderc_glsl_default_fragment_shader
