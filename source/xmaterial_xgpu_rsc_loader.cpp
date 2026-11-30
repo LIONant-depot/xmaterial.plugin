@@ -1,6 +1,7 @@
 
 #include "xmaterial_xgpu_rsc_loader.h"
 #include "xmaterial_runtime.h"
+#include <format>
 #include "dependencies/xserializer/source/xserializer.h"
 #include "dependencies/xresource_guid/source/bridges/xresource_xproperty_bridge.h"
 
@@ -28,6 +29,8 @@ xresource::loader< xrsc::material_type_guid_v >::data_type* xresource::loader< x
     xserializer::stream Stream;
     if (auto Err = Stream.Load(Path, pMaterial); Err)
     {
+        // said out loud: a material compiled by a compiler older than this runtime's data_file version was refused silently and every mesh drew the checker (2026-11-30)
+        xerr::LogMessage<xerr::default_states::FAILURE>(std::format("Material {:X}: could not be read (not compiled yet, or compiled by an older xmaterial compiler: rebuild it)", GUID.m_Instance.m_Value));
         return nullptr;
     }
 
