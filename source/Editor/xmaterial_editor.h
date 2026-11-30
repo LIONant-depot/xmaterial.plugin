@@ -9,7 +9,7 @@
 #include "plugins/xmaterial.plugin/source/Editor/xmaterial_stack_canvas.h"
 #include "plugins/xmaterial.plugin/source/Editor/xmaterial_subgraph_commands.h"
 #include "source/Tools/Editor/xeditor_mesh_preview.h"
-#include "source/Tools/Editor/xeditor_text_widget.h"
+#include "dependencies/xImGuiColorTextEdit/TextEditor.h"
 #include "dependencies/xresource_pipeline_v2/source/editor/xresource_editor_resources.h"
 #include "plugins/xmaterial.plugin/source/xmaterial_xgpu_rsc_loader.h"
 #include "plugins/xmaterial.plugin/source/xmaterial_runtime.h"
